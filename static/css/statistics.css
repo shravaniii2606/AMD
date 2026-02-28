@@ -1,0 +1,198 @@
+:root {
+    --st-bg-1: #0f2742;
+    --st-bg-2: #08182b;
+    --st-panel: #ffffff;
+    --st-ink: #122844;
+    --st-muted: #4f6582;
+    --st-line: #d5e0ec;
+    --st-accent-1: #0ea5a2;
+    --st-accent-2: #2563eb;
+    --st-shadow: 0 16px 30px rgba(7, 20, 36, 0.22);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Poppins", "Segoe UI", sans-serif;
+    color: var(--st-ink);
+    min-height: 100vh;
+    background:
+        radial-gradient(820px 430px at -10% -10%, #1c4a75 0%, transparent 62%),
+        linear-gradient(140deg, var(--st-bg-1), var(--st-bg-2));
+}
+
+.stats-page-bg { min-height: 100vh; padding: 24px; }
+
+.stats-shell {
+    width: min(1260px, 100%);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 290px 1fr;
+    gap: 18px;
+}
+
+.left-panel {
+    position: sticky;
+    top: 18px;
+    background: linear-gradient(180deg, #0f2e4b, #103153);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 18px;
+    box-shadow: var(--st-shadow);
+    padding: 18px 14px;
+}
+
+.brand-block {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 12px;
+    align-items: center;
+    padding: 8px;
+    margin-bottom: 14px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.brand-mark {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    color: #fff;
+    background: linear-gradient(135deg, var(--st-accent-1), var(--st-accent-2));
+}
+
+.brand-block h2 { margin: 0; color: #fff; font-size: 1.05rem; }
+.brand-block p { margin: 3px 0 0; color: #c0d5ea; font-size: 0.82rem; }
+
+.left-nav { display: grid; gap: 7px; }
+
+.left-nav a {
+    text-decoration: none;
+    color: #d8e7f7;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 10px 12px;
+    border-radius: 10px;
+}
+
+.left-nav a.active {
+    color: #fff;
+    background: linear-gradient(120deg, var(--st-accent-1), var(--st-accent-2));
+}
+
+.stats-main { display: grid; gap: 16px; }
+
+.card {
+    background: var(--st-panel);
+    border: 1px solid var(--st-line);
+    border-radius: 16px;
+    box-shadow: var(--st-shadow);
+    padding: 22px;
+}
+
+.stats-hero h1 { margin: 0; }
+.stats-hero p { margin: 8px 0 0; color: var(--st-muted); }
+
+.chart-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.chart-head h2 { margin: 0; }
+
+.pill {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #184a76;
+    background: #e8f2ff;
+    border: 1px solid #c8dbf8;
+    border-radius: 999px;
+    padding: 5px 9px;
+}
+
+.bar-list { display: grid; gap: 10px; }
+
+.bar-row { display: grid; gap: 6px; }
+
+.bar-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.95rem;
+}
+
+.track {
+    height: 13px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: #dbe6f2;
+}
+
+.track span {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(120deg, var(--st-accent-1), var(--st-accent-2));
+}
+
+.strength-card h2 { margin: 0 0 10px; }
+
+.strength-card ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 10px;
+}
+
+.strength-card li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid var(--st-line);
+    border-radius: 10px;
+    padding: 10px 12px;
+    background: #f8fbff;
+}
+
+.label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 999px;
+}
+
+.label.strongest {
+    color: #155d35;
+    background: #e8f9ef;
+    border: 1px solid #c4eacd;
+}
+
+.label.good {
+    color: #1f4f7d;
+    background: #e7f2ff;
+    border: 1px solid #c9ddf7;
+}
+
+.label.weakest {
+    color: #8c4c00;
+    background: #fff1db;
+    border: 1px solid #f2d3a6;
+}
+
+@media (max-width: 980px) {
+    .stats-shell { grid-template-columns: 1fr; }
+    .left-panel { position: static; }
+}
+
+@media (max-width: 640px) {
+    .stats-page-bg { padding: 12px; }
+    .card, .left-panel { padding: 14px; }
+}

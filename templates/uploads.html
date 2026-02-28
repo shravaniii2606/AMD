@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Uploaded PDF | AMD{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/uploads.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="uploads-page-bg">
+    <main class="uploads-shell">
+        <aside class="left-panel">
+            <div class="brand-block">
+                <div class="brand-mark">AMD</div>
+                <div>
+                    <h2>Study Hub</h2>
+                    <p>Focus. Plan. Score.</p>
+                </div>
+            </div>
+
+            <nav class="left-nav" aria-label="Main navigation">
+                <a href="{{ url_for('dashboard') }}"><span>Home</span></a>
+                <a href="{{ url_for('subjects') }}"><span>Subjects</span></a>
+                <a href="{{ url_for('timetables') }}"><span>Timetable</span></a>
+                <a href="{{ url_for('uploads') }}" class="active"><span>Uploaded PDF</span></a>
+                <a href="{{ url_for('notes') }}"><span>Notes</span></a>
+                <a href="{{ url_for('semester') }}"><span>Semester</span></a>
+                <a href="{{ url_for('statistics') }}"><span>Statistics</span></a>
+                <a href="{{ url_for('tasks') }}"><span>Daily Tasks</span></a>
+                <a href="{{ url_for('deadlines') }}"><span>Deadlines</span></a>
+                <a href="{{ url_for('quizzes') }}"><span>Quizzes</span></a>
+            </nav>
+        </aside>
+
+        <section class="uploads-main">
+            <section class="uploads-hero card">
+                <h1>Your Uploaded PDFs</h1>
+                <p>Showing files from your uploaded library.</p>
+            </section>
+
+            <section class="pdf-grid">
+                {% for pdf in uploads %}
+                <article class="pdf-card card">
+                    <div class="pdf-head">
+                        <span class="badge">Uploaded by You</span>
+                        <span class="badge ai">AI Indexed</span>
+                    </div>
+                    <h2>{{ pdf.name }}</h2>
+                    <p class="meta">Size: {{ pdf.size }} | Uploaded: {{ pdf.uploaded_on }}</p>
+                    <div class="pdf-actions">
+                        <button type="button">Open</button>
+                        <button type="button" class="ghost">Summarize with AI</button>
+                    </div>
+                </article>
+                {% endfor %}
+            </section>
+        </section>
+    </main>
+</div>
+{% endblock %}

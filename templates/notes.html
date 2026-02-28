@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Notes | AMD{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/notes.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="notes-page-bg">
+    <main class="notes-shell">
+        <aside class="left-panel">
+            <div class="brand-block">
+                <div class="brand-mark">AMD</div>
+                <div>
+                    <h2>Study Hub</h2>
+                    <p>Focus. Plan. Score.</p>
+                </div>
+            </div>
+
+            <nav class="left-nav" aria-label="Main navigation">
+                <a href="{{ url_for('dashboard') }}"><span>Home</span></a>
+                <a href="{{ url_for('subjects') }}"><span>Subjects</span></a>
+                <a href="{{ url_for('timetables') }}"><span>Timetable</span></a>
+                <a href="{{ url_for('uploads') }}"><span>Uploaded PDF</span></a>
+                <a href="{{ url_for('notes') }}" class="active"><span>Notes</span></a>
+                <a href="{{ url_for('semester') }}"><span>Semester</span></a>
+                <a href="{{ url_for('statistics') }}"><span>Statistics</span></a>
+                <a href="{{ url_for('tasks') }}"><span>Daily Tasks</span></a>
+                <a href="{{ url_for('deadlines') }}"><span>Deadlines</span></a>
+                <a href="{{ url_for('quizzes') }}"><span>Quizzes</span></a>
+            </nav>
+        </aside>
+
+        <section class="notes-main">
+            <section class="notes-hero card">
+                <h1>Subject Wise Notes</h1>
+                <p>Open each subject and choose Notes, Flash Cards, or Formula Sheets.</p>
+            </section>
+
+            <section class="saved-pdfs card">
+                <div class="saved-pdf-head">
+                    <h2>Saved AI PDFs</h2>
+                    <span>{{ saved_note_pdfs|length }} saved</span>
+                </div>
+                {% if saved_note_pdfs %}
+                <ul class="saved-pdf-list">
+                    {% for item in saved_note_pdfs %}
+                    <li>
+                        <div class="saved-pdf-meta">
+                            <strong>{{ item.title }}</strong>
+                            <small>{{ item.source }} | {{ item.saved_on }}</small>
+                        </div>
+                        <a class="saved-pdf-download" href="{{ url_for('download_saved_note_pdf', pdf_id=item.id) }}">Download</a>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p class="saved-pdf-empty">No AI PDFs saved yet. Use "Save to Notes" in chat responses.</p>
+                {% endif %}
+            </section>
+
+            <section class="subject-grid">
+                {% for subject_name, material in notes_by_subject.items() %}
+                <article class="subject-card card">
+                    <div class="subject-head">
+                        <h2>{{ subject_name }}</h2>
+                        <span>3 sections</span>
+                    </div>
+
+                    <details class="material-dropdown" open>
+                        <summary>Notes</summary>
+                        <ul>
+                            {% for item in material.notes %}
+                            <li>{{ item }}</li>
+                            {% endfor %}
+                        </ul>
+                    </details>
+
+                    <details class="material-dropdown">
+                        <summary>Flash Cards</summary>
+                        <ul>
+                            {% for item in material.flash_cards %}
+                            <li>{{ item }}</li>
+                            {% endfor %}
+                        </ul>
+                    </details>
+
+                    <details class="material-dropdown">
+                        <summary>Formula Sheets</summary>
+                        <ul>
+                            {% for item in material.formula_sheets %}
+                            <li>{{ item }}</li>
+                            {% endfor %}
+                        </ul>
+                    </details>
+                </article>
+                {% endfor %}
+            </section>
+        </section>
+    </main>
+</div>
+{% endblock %}

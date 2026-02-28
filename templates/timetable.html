@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Timetables | AMD{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/timetable.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="timetable-page-bg">
+    <main class="timetable-shell">
+        <aside class="left-panel">
+            <div class="brand-block">
+                <div class="brand-mark">AMD</div>
+                <div>
+                    <h2>Study Hub</h2>
+                    <p>Focus. Plan. Score.</p>
+                </div>
+            </div>
+
+            <nav class="left-nav" aria-label="Main navigation">
+                <a href="{{ url_for('dashboard') }}"><span>Home</span></a>
+                <a href="{{ url_for('subjects') }}"><span>Subjects</span></a>
+                <a href="{{ url_for('timetables') }}" class="active"><span>Timetable</span></a>
+                <a href="{{ url_for('uploads') }}"><span>Uploaded PDF</span></a>
+                <a href="{{ url_for('notes') }}"><span>Notes</span></a>
+                <a href="{{ url_for('semester') }}"><span>Semester</span></a>
+                <a href="{{ url_for('statistics') }}"><span>Statistics</span></a>
+                <a href="{{ url_for('tasks') }}"><span>Daily Tasks</span></a>
+                <a href="{{ url_for('deadlines') }}"><span>Deadlines</span></a>
+                <a href="{{ url_for('quizzes') }}"><span>Quizzes</span></a>
+            </nav>
+        </aside>
+
+        <section class="timetable-main">
+            <section class="hero-card card">
+                <h1>Your Timetables</h1>
+                <p>Select a timetable card to open details.</p>
+            </section>
+
+            <section class="timetable-grid">
+                {% for tt in timetables %}
+                <a href="{{ url_for('timetable_detail', timetable_id=tt.id) }}" class="tt-card card">
+                    <h2>{{ tt.title }}</h2>
+                    <p>{{ tt.topic }}</p>
+                    <span>Open timetable</span>
+                </a>
+                {% endfor %}
+            </section>
+        </section>
+    </main>
+</div>
+{% endblock %}

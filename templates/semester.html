@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Semester | AMD{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/semester.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="semester-page-bg">
+    <main class="semester-shell">
+        <aside class="left-panel">
+            <div class="brand-block">
+                <div class="brand-mark">AMD</div>
+                <div>
+                    <h2>Study Hub</h2>
+                    <p>Focus. Plan. Score.</p>
+                </div>
+            </div>
+
+            <nav class="left-nav" aria-label="Main navigation">
+                <a href="{{ url_for('dashboard') }}"><span>Home</span></a>
+                <a href="{{ url_for('subjects') }}"><span>Subjects</span></a>
+                <a href="{{ url_for('timetables') }}"><span>Timetable</span></a>
+                <a href="{{ url_for('uploads') }}"><span>Uploaded PDF</span></a>
+                <a href="{{ url_for('notes') }}"><span>Notes</span></a>
+                <a href="{{ url_for('semester') }}" class="active"><span>Semester</span></a>
+                <a href="{{ url_for('statistics') }}"><span>Statistics</span></a>
+                <a href="{{ url_for('tasks') }}"><span>Daily Tasks</span></a>
+                <a href="{{ url_for('deadlines') }}"><span>Deadlines</span></a>
+                <a href="{{ url_for('quizzes') }}"><span>Quizzes</span></a>
+            </nav>
+        </aside>
+
+        <section class="semester-main">
+            <section class="semester-hero card">
+                <h1>Semester Overview</h1>
+                <p>Three semesters, click any card to open details.</p>
+            </section>
+
+            <section class="semester-grid">
+                {% for sem in semesters %}
+                <a href="{{ url_for('semester_detail', semester_id=sem.id) }}" class="semester-card card">
+                    <div class="semester-head">
+                        <h2>{{ sem.name }}</h2>
+                        <span class="status {{ 'in-progress' if sem.status == 'In Progress' else 'done' }}">{{ sem.status }}</span>
+                    </div>
+                    <ul>
+                        <li>No. of subjects: <strong>{{ sem.subjects_count }}</strong></li>
+                        <li>Time period: <strong>{{ sem.time_period }}</strong></li>
+                        <li>Grade: <strong>{{ sem.grade }}</strong></li>
+                        <li>Overall: <strong>{{ sem.overall }}</strong></li>
+                    </ul>
+                </a>
+                {% endfor %}
+            </section>
+        </section>
+    </main>
+</div>
+{% endblock %}

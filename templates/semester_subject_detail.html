@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}{{ subject.name }} | {{ semester.name }}{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/semester.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="semester-page-bg">
+    <main class="semester-detail-wrap">
+        <article class="semester-detail card">
+            <div class="detail-head">
+                <h1>{{ semester.name }} - {{ subject.name }}</h1>
+                <a href="{{ url_for('semester_detail', semester_id=semester.id) }}">Back to {{ semester.name }}</a>
+            </div>
+
+            <section class="subject-dropdowns">
+                <details open>
+                    <summary>Grade</summary>
+                    <p>{{ subject.grade }}</p>
+                </details>
+
+                <details>
+                    <summary>Chapter PDFs</summary>
+                    <div class="chapter-pdf-list">
+                        {% for chapter_pdf in subject.chapter_pdfs %}
+                        <a href="#" class="chapter-pdf-btn" title="{{ chapter_pdf.filename }}">{{ chapter_pdf.label }}</a>
+                        {% endfor %}
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Quiz Scores</summary>
+                    <ul class="score-list">
+                        {% for score in subject.quiz_scores %}
+                        <li>{{ score }}</li>
+                        {% endfor %}
+                    </ul>
+                </details>
+            </section>
+        </article>
+    </main>
+</div>
+{% endblock %}

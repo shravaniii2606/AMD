@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Quizzes | AMD{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/quiz.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="quiz-page-bg">
+    <main class="quiz-shell">
+        <aside class="left-panel">
+            <div class="brand-block">
+                <div class="brand-mark">AMD</div>
+                <div>
+                    <h2>Study Hub</h2>
+                    <p>Focus. Plan. Score.</p>
+                </div>
+            </div>
+
+            <nav class="left-nav" aria-label="Main navigation">
+                <a href="{{ url_for('dashboard') }}"><span>Home</span></a>
+                <a href="{{ url_for('subjects') }}"><span>Subjects</span></a>
+                <a href="{{ url_for('timetables') }}"><span>Timetable</span></a>
+                <a href="{{ url_for('uploads') }}"><span>Uploaded PDF</span></a>
+                <a href="{{ url_for('notes') }}"><span>Notes</span></a>
+                <a href="{{ url_for('semester') }}"><span>Semester</span></a>
+                <a href="{{ url_for('statistics') }}"><span>Statistics</span></a>
+                <a href="{{ url_for('tasks') }}"><span>Daily Tasks</span></a>
+                <a href="{{ url_for('deadlines') }}"><span>Deadlines</span></a>
+                <a href="{{ url_for('quizzes') }}" class="active"><span>Quizzes</span></a>
+            </nav>
+        </aside>
+
+        <section class="quiz-main">
+            <section class="quiz-hero card">
+                <h1>Schedule and Attempt Quizzes</h1>
+                <p>Add quiz by subject/chapter/topic, see scheduled date, and attempt directly.</p>
+            </section>
+
+            <section class="schedule-card card">
+                <h2>Generate Questions From PDF</h2>
+                <form method="post" action="{{ url_for('quizzes') }}" class="quiz-form pdf-quiz-form" enctype="multipart/form-data">
+                    <input type="hidden" name="action" value="generate_pdf">
+                    <input type="text" name="subject" placeholder="Subject (optional)">
+                    <input type="text" name="chapter" placeholder="Chapter (optional)">
+                    <input type="text" name="topic" placeholder="Topic focus (optional)">
+                    <input type="file" name="quiz_pdf" accept=".pdf" required>
+                    <button type="submit">Generate Quiz</button>
+                </form>
+            </section>
+
+            <section class="quiz-list card">
+                <h2>Scheduled Quizzes</h2>
+                {% if quizzes %}
+                <div class="quiz-grid">
+                    {% for quiz in quizzes %}
+                    <article class="quiz-card {{ 'attempted' if quiz.attempted else '' }}">
+                        <div class="quiz-head">
+                            <h3>{{ quiz.subject }}</h3>
+                            <span class="status {{ 'done' if quiz.attempted else 'pending' }}">
+                                {{ 'Attempted' if quiz.attempted else 'Scheduled' }}
+                            </span>
+                        </div>
+                        <p><strong>Chapter:</strong> {{ quiz.chapter }}</p>
+                        <p><strong>Topic:</strong> {{ quiz.topic }}</p>
+                        <p><strong>Scheduled Date:</strong> {{ quiz.scheduled_date }}</p>
+                        <p><strong>Attempted On:</strong> {{ quiz.attempted_on or 'Not attempted yet' }}</p>
+                        {% if quiz.attempted %}
+                        <p><strong>Score:</strong> {{ quiz.score_text or 'N/A' }}{% if quiz.score_percent is not none %} ({{ quiz.score_percent }}%){% endif %}</p>
+                        {% endif %}
+                        {% if quiz.source_file %}
+                        <p><strong>Source PDF:</strong> {{ quiz.source_file }}</p>
+                        {% endif %}
+                        {% if quiz.attempted and quiz.quiz_text %}
+                        <details class="generated-quiz">
+                            <summary>View Generated 10 Questions</summary>
+                            <pre>{{ quiz.quiz_text }}</pre>
+                        </details>
+                        {% endif %}
+
+                        <a class="attempt-link" href="{{ url_for('attempt_quiz', quiz_id=quiz.id) }}">
+                            {{ 'Attempt Again' if quiz.attempted else 'Attempt Quiz' }}
+                        </a>
+                    </article>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="empty">No quizzes scheduled yet.</p>
+                {% endif %}
+            </section>
+        </section>
+    </main>
+</div>
+{% endblock %}

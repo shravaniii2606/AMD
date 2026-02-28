@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Daily Tasks | AMD{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/tasks.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="tasks-page-bg">
+    <main class="tasks-shell">
+        <aside class="left-panel">
+            <div class="brand-block">
+                <div class="brand-mark">AMD</div>
+                <div>
+                    <h2>Study Hub</h2>
+                    <p>Focus. Plan. Score.</p>
+                </div>
+            </div>
+
+            <nav class="left-nav" aria-label="Main navigation">
+                <a href="{{ url_for('dashboard') }}"><span>Home</span></a>
+                <a href="{{ url_for('subjects') }}"><span>Subjects</span></a>
+                <a href="{{ url_for('timetables') }}"><span>Timetable</span></a>
+                <a href="{{ url_for('uploads') }}"><span>Uploaded PDF</span></a>
+                <a href="{{ url_for('notes') }}"><span>Notes</span></a>
+                <a href="{{ url_for('semester') }}"><span>Semester</span></a>
+                <a href="{{ url_for('statistics') }}"><span>Statistics</span></a>
+                <a href="{{ url_for('tasks') }}" class="active"><span>Daily Tasks</span></a>
+                <a href="{{ url_for('deadlines') }}"><span>Deadlines</span></a>
+                <a href="{{ url_for('quizzes') }}"><span>Quizzes</span></a>
+            </nav>
+        </aside>
+
+        <section class="tasks-main">
+            <section class="tasks-hero card">
+                <h1>Daily Tasks</h1>
+                <p>Select a date to view tasks for that day.</p>
+            </section>
+
+            <section class="task-filter card">
+                <form method="get" action="{{ url_for('tasks') }}" class="date-form">
+                    <label for="task-date">Select Date</label>
+                    <input id="task-date" type="date" name="date" value="{{ selected_date }}" min="{{ today_iso }}" required>
+                    <button type="submit">Show Tasks</button>
+                </form>
+                <form method="post" action="{{ url_for('tasks') }}" class="add-task-form">
+                    <input type="hidden" name="action" value="add">
+                    <input type="hidden" name="date" value="{{ selected_date }}">
+                    <input type="text" name="task_text" placeholder="Add a new task for this day..." required>
+                    <button type="submit">Add Task</button>
+                </form>
+            </section>
+
+            <section class="task-list card">
+                <h2>Tasks for {{ selected_date }}</h2>
+                {% if tasks_for_day %}
+                <ul class="task-items">
+                    {% for task in tasks_for_day %}
+                    <li class="{{ 'done' if task.done else '' }}">
+                        <form method="post" action="{{ url_for('tasks') }}" class="task-row toggle-form">
+                            <input type="hidden" name="action" value="toggle">
+                            <input type="hidden" name="date" value="{{ selected_date }}">
+                            <input type="hidden" name="task_id" value="{{ task.id }}">
+                            <input
+                                type="checkbox"
+                                class="check-input"
+                                aria-label="Mark as done"
+                                {% if task.done %}checked{% endif %}
+                                onchange="this.form.submit()"
+                            >
+                        </form>
+
+                        <div class="task-row edit-form">
+                            <input type="text" name="task_text" value="{{ task.text }}" readonly>
+                        </div>
+
+                        <form method="post" action="{{ url_for('tasks') }}" class="task-row delete-form">
+                            <input type="hidden" name="action" value="delete">
+                            <input type="hidden" name="date" value="{{ selected_date }}">
+                            <input type="hidden" name="task_id" value="{{ task.id }}">
+                            <button type="submit">Delete</button>
+                        </form>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p class="empty">No tasks added for this date yet.</p>
+                {% endif %}
+            </section>
+        </section>
+    </main>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}{{ timetable.title }} | AMD{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/timetable.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="timetable-page-bg">
+    <main class="detail-wrap">
+        <article class="detail-card card">
+            <div class="detail-head">
+                <h1>{{ timetable.title }}</h1>
+                <a href="{{ url_for('timetables') }}">Back</a>
+            </div>
+            <p class="detail-topic">{{ timetable.topic }}</p>
+
+            <ul class="detail-list">
+                {% for row in timetable["items"] %}
+                <li>{{ row }}</li>
+                {% endfor %}
+            </ul>
+        </article>
+    </main>
+</div>
+{% endblock %}

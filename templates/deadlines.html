@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Deadlines | AMD{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/deadlines.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="deadlines-page-bg">
+    <main class="deadlines-shell">
+        <aside class="left-panel">
+            <div class="brand-block">
+                <div class="brand-mark">AMD</div>
+                <div>
+                    <h2>Study Hub</h2>
+                    <p>Focus. Plan. Score.</p>
+                </div>
+            </div>
+
+            <nav class="left-nav" aria-label="Main navigation">
+                <a href="{{ url_for('dashboard') }}"><span>Home</span></a>
+                <a href="{{ url_for('subjects') }}"><span>Subjects</span></a>
+                <a href="{{ url_for('timetables') }}"><span>Timetable</span></a>
+                <a href="{{ url_for('uploads') }}"><span>Uploaded PDF</span></a>
+                <a href="{{ url_for('notes') }}"><span>Notes</span></a>
+                <a href="{{ url_for('semester') }}"><span>Semester</span></a>
+                <a href="{{ url_for('statistics') }}"><span>Statistics</span></a>
+                <a href="{{ url_for('tasks') }}"><span>Daily Tasks</span></a>
+                <a href="{{ url_for('deadlines') }}" class="active"><span>Deadlines</span></a>
+                <a href="{{ url_for('quizzes') }}"><span>Quizzes</span></a>
+            </nav>
+        </aside>
+
+        <section class="deadlines-main">
+            <section class="deadlines-hero card">
+                <h1>Upcoming Deadlines</h1>
+                <p>Track all upcoming submissions and exam preparations.</p>
+            </section>
+
+            <section class="deadline-grid">
+                {% for item in deadlines %}
+                <article class="deadline-card card {{ 'completed' if item.completed else '' }}">
+                    <div class="deadline-head">
+                        <h2>{{ item.title }}</h2>
+                        <span class="priority {{ item.priority|lower }}">{{ item.priority }}</span>
+                    </div>
+
+                    <p><strong>Subject:</strong> {{ item.subject }}</p>
+                    <p><strong>Due Date:</strong> {{ item.due_date }}</p>
+
+                    <form method="post" action="{{ url_for('deadlines') }}" class="complete-form">
+                        <input type="hidden" name="action" value="toggle">
+                        <input type="hidden" name="deadline_id" value="{{ item.id }}">
+                        <label>
+                            <input type="checkbox" {% if item.completed %}checked{% endif %} onchange="this.form.submit()">
+                            <span>{{ 'Completed' if item.completed else 'Mark as completed' }}</span>
+                        </label>
+                    </form>
+                </article>
+                {% endfor %}
+            </section>
+        </section>
+    </main>
+</div>
+{% endblock %}

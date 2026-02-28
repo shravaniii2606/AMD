@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}{{ subject.name }} | AMD{% endblock %}
+
+{% block content %}
+<div class="page-bg">
+    <main class="layout-shell">
+        <aside class="left-panel">
+            <div class="brand-block">
+                <div class="brand-mark">AMD</div>
+                <div>
+                    <h2>Study Hub</h2>
+                    <p>Focus. Plan. Score.</p>
+                </div>
+            </div>
+
+            <nav class="left-nav" aria-label="Main navigation">
+                <a href="{{ url_for('dashboard') }}"><span>Home</span></a>
+                <a href="{{ url_for('subjects') }}" class="active"><span>Subjects</span></a>
+                <a href="{{ url_for('timetables') }}"><span>Timetable</span></a>
+                <a href="{{ url_for('uploads') }}"><span>Uploaded PDF</span></a>
+                <a href="{{ url_for('notes') }}"><span>Notes</span></a>
+                <a href="{{ url_for('semester') }}"><span>Semester</span></a>
+                <a href="{{ url_for('statistics') }}"><span>Statistics</span></a>
+                <a href="{{ url_for('tasks') }}"><span>Daily Tasks</span></a>
+                <a href="{{ url_for('deadlines') }}"><span>Deadlines</span></a>
+                <a href="{{ url_for('quizzes') }}"><span>Quizzes</span></a>
+            </nav>
+        </aside>
+
+        <section class="home-clean">
+            <section class="quote-top card">
+                <div class="panel-head">
+                    <h2>{{ subject.name }}</h2>
+                    <span class="tag">Subject</span>
+                </div>
+                <p style="margin-top:12px; color:#3f5671;">
+                    <a href="{{ url_for('subjects') }}">Back to Subjects</a>
+                </p>
+            </section>
+
+            <section class="chatbox-card card">
+                <div class="panel-head">
+                    <h1>AI {{ subject.name }} Tutor</h1>
+                    <span class="tag">Online</span>
+                </div>
+                <p>Share your study details and ask for explanations, plans, or a timetable.</p>
+
+                <div class="chat-history" aria-live="polite">
+                    {% for msg in chat_history %}
+                    <div class="msg {{ msg.role }}{% if msg.role == 'ai' and loop.first %} welcome-msg{% endif %}">
+                        <div class="msg-text">{% if msg.role == 'user' %}{{ msg.text|trim }}{% else %}{{ msg.formatted_text }}{% endif %}</div>
+                        {% if msg.role == "ai" and msg.show_actions %}
+                        <div class="msg-actions">
+                            <form class="msg-action-form" action="{{ url_for('export_ai_reply_pdf') }}" method="post">
+                                <textarea name="reply_text" hidden>{{ msg.text }}</textarea>
+                                <input type="hidden" name="source_page" value="{{ subject.name }} Tutor">
+                                <button type="submit" class="msg-action-btn">Make PDF</button>
+                            </form>
+                            {% if msg.is_timetable %}
+                            <form class="msg-action-form" action="{{ url_for('save_ai_reply_to_timetable') }}" method="post">
+                                <textarea name="reply_text" hidden>{{ msg.text }}</textarea>
+                                <input type="hidden" name="source_page" value="{{ subject.name }} Tutor">
+                                <input type="hidden" name="redirect_to" value="{{ url_for('subject_detail', subject_id=subject.id) }}">
+                                <button type="submit" class="msg-action-btn save-note-btn">Save to Timetable</button>
+                            </form>
+                            {% elif msg.show_save_notes %}
+                            <form class="msg-action-form" action="{{ url_for('save_ai_reply_pdf_to_notes') }}" method="post">
+                                <textarea name="reply_text" hidden>{{ msg.text }}</textarea>
+                                <input type="hidden" name="source_page" value="{{ subject.name }} Tutor">
+                                <input type="hidden" name="redirect_to" value="{{ url_for('subject_detail', subject_id=subject.id) }}">
+                                <button type="submit" class="msg-action-btn save-note-btn">Save to Notes</button>
+                            </form>
+                            {% endif %}
+                            {% if 'deadline:' in (msg.text|lower) %}
+                            <form class="msg-action-form" action="{{ url_for('add_deadline_reminder') }}" method="post">
+                                <textarea name="reply_text" hidden>{{ msg.text }}</textarea>
+                                <input type="hidden" name="source_page" value="{{ subject.name }} Tutor">
+                                <input type="hidden" name="subject_name" value="{{ subject.name }}">
+                                <input type="hidden" name="redirect_to" value="{{ url_for('subject_detail', subject_id=subject.id) }}">
+                                <button type="submit" class="msg-action-btn reminder-btn">Add Reminder</button>
+                            </form>
+                            {% endif %}
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <form class="chat-form" action="{{ url_for('subject_detail', subject_id=subject.id) }}" method="post" enctype="multipart/form-data">
+                    <input type="text" name="message" placeholder="Ask a maths question..." aria-label="Maths question">
+                    <input type="file" name="attachment" aria-label="Add file" accept=".txt,.md,.csv,.json,.pdf,.png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff">
+                    <button type="submit">Send</button>
+                </form>
+            </section>
+        </section>
+    </main>
+</div>
+{% endblock %}

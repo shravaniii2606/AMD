@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Statistics | AMD{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/statistics.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="stats-page-bg">
+    <main class="stats-shell">
+        <aside class="left-panel">
+            <div class="brand-block">
+                <div class="brand-mark">AMD</div>
+                <div>
+                    <h2>Study Hub</h2>
+                    <p>Focus. Plan. Score.</p>
+                </div>
+            </div>
+
+            <nav class="left-nav" aria-label="Main navigation">
+                <a href="{{ url_for('dashboard') }}"><span>Home</span></a>
+                <a href="{{ url_for('subjects') }}"><span>Subjects</span></a>
+                <a href="{{ url_for('timetables') }}"><span>Timetable</span></a>
+                <a href="{{ url_for('uploads') }}"><span>Uploaded PDF</span></a>
+                <a href="{{ url_for('notes') }}"><span>Notes</span></a>
+                <a href="{{ url_for('semester') }}"><span>Semester</span></a>
+                <a href="{{ url_for('statistics') }}" class="active"><span>Statistics</span></a>
+                <a href="{{ url_for('tasks') }}"><span>Daily Tasks</span></a>
+                <a href="{{ url_for('deadlines') }}"><span>Deadlines</span></a>
+                <a href="{{ url_for('quizzes') }}"><span>Quizzes</span></a>
+            </nav>
+        </aside>
+
+        <section class="stats-main">
+            <section class="stats-hero card">
+                <h1>Study Statistics</h1>
+                <p>Track your subject strengths and total study time by subject.</p>
+            </section>
+
+            <section class="card strength-card">
+                <h2>Subject Strength</h2>
+                <ul>
+                    {% for row in subject_strength %}
+                    <li>
+                        <span>{{ row.subject }}</span>
+                        <strong class="label {{ row.label|lower|replace(' ', '-') }}">{{ row.label }}</strong>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </section>
+
+            <section class="card chart-card">
+                <div class="chart-head">
+                    <h2>Time Studied Per Subject</h2>
+                    <span class="pill">Hours</span>
+                </div>
+                <div class="bar-list">
+                    {% for row in subject_max_study_time %}
+                    <div class="bar-row">
+                        <div class="bar-meta">
+                            <span>{{ row.subject }}</span>
+                            <strong>{{ row.hours }}h</strong>
+                        </div>
+                        <div class="track"><span style="width: {{ (row.hours / max_hours * 100)|round(0) }}%"></span></div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+        </section>
+    </main>
+</div>
+{% endblock %}

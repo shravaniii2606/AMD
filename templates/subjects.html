@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Subjects | AMD{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/subject.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="subjects-page-bg">
+    <main class="subjects-shell">
+        <aside class="left-panel">
+            <div class="brand-block">
+                <div class="brand-mark">AMD</div>
+                <div>
+                    <h2>Study Hub</h2>
+                    <p>Focus. Plan. Score.</p>
+                </div>
+            </div>
+
+            <nav class="left-nav" aria-label="Main navigation">
+                <a href="{{ url_for('dashboard') }}"><span>Home</span></a>
+                <a href="{{ url_for('subjects') }}" class="active"><span>Subjects</span></a>
+                <a href="{{ url_for('timetables') }}"><span>Timetable</span></a>
+                <a href="{{ url_for('uploads') }}"><span>Uploaded PDF</span></a>
+                <a href="{{ url_for('notes') }}"><span>Notes</span></a>
+                <a href="{{ url_for('semester') }}"><span>Semester</span></a>
+                <a href="{{ url_for('statistics') }}"><span>Statistics</span></a>
+                <a href="{{ url_for('tasks') }}"><span>Daily Tasks</span></a>
+                <a href="{{ url_for('deadlines') }}"><span>Deadlines</span></a>
+                <a href="{{ url_for('quizzes') }}"><span>Quizzes</span></a>
+            </nav>
+        </aside>
+
+        <section class="subjects-main">
+            <section class="add-subject card">
+                <div class="subject-head">
+                    <h1>Subjects</h1>
+                    <span class="subject-count">{{ subjects|length }} total</span>
+                </div>
+                <form method="post" action="{{ url_for('subjects') }}" class="add-form">
+                    <input type="hidden" name="action" value="add">
+                    <input type="text" name="name" placeholder="Subject name" required>
+                    <button type="submit">Add Subject</button>
+                </form>
+            </section>
+
+            <section class="subject-grid">
+                {% for subject in subjects %}
+                <article class="subject-card card" data-href="{{ url_for('subject_detail', subject_id=subject.id) }}">
+                    <a class="subject-open" href="{{ url_for('subject_detail', subject_id=subject.id) }}" aria-label="Open {{ subject.name }}"></a>
+
+                    <div class="subject-meta">
+                        <h2>{{ subject.name }}</h2>
+                        <p><a class="math-open-link" href="{{ url_for('subject_detail', subject_id=subject.id) }}">Open Tutor</a></p>
+                    </div>
+
+                    <form method="post" action="{{ url_for('subjects') }}" class="delete-form">
+                        <input type="hidden" name="action" value="delete">
+                        <input type="hidden" name="subject_id" value="{{ subject.id }}">
+                        <button type="submit">Delete</button>
+                    </form>
+                </article>
+                {% else %}
+                <article class="empty-card card">
+                    <h3>No subjects yet</h3>
+                    <p>Add your first subject using the form above.</p>
+                </article>
+                {% endfor %}
+            </section>
+        </section>
+    </main>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.querySelectorAll('.subject-card').forEach((card) => {
+        card.addEventListener('click', (event) => {
+            if (event.target.closest('form, button, input')) {
+                return;
+            }
+            const href = card.getAttribute('data-href');
+            if (href) {
+                window.location.href = href;
+            }
+        });
+    });
+</script>
+{% endblock %}

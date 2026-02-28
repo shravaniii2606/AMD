@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Attempt Quiz | AMD{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/quiz.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="quiz-page-bg">
+    <main class="quiz-shell">
+        <aside class="left-panel">
+            <div class="brand-block">
+                <div class="brand-mark">AMD</div>
+                <div>
+                    <h2>Study Hub</h2>
+                    <p>Focus. Plan. Score.</p>
+                </div>
+            </div>
+
+            <nav class="left-nav" aria-label="Main navigation">
+                <a href="{{ url_for('dashboard') }}"><span>Home</span></a>
+                <a href="{{ url_for('subjects') }}"><span>Subjects</span></a>
+                <a href="{{ url_for('timetables') }}"><span>Timetable</span></a>
+                <a href="{{ url_for('uploads') }}"><span>Uploaded PDF</span></a>
+                <a href="{{ url_for('notes') }}"><span>Notes</span></a>
+                <a href="{{ url_for('semester') }}"><span>Semester</span></a>
+                <a href="{{ url_for('statistics') }}"><span>Statistics</span></a>
+                <a href="{{ url_for('tasks') }}"><span>Daily Tasks</span></a>
+                <a href="{{ url_for('deadlines') }}"><span>Deadlines</span></a>
+                <a href="{{ url_for('quizzes') }}" class="active"><span>Quizzes</span></a>
+            </nav>
+        </aside>
+
+        <section class="quiz-main">
+            <section class="quiz-hero card">
+                <h1>{{ quiz.subject }} Quiz Attempt</h1>
+                <p>{{ quiz.chapter }} | {{ quiz.topic }}</p>
+            </section>
+
+            {% if result %}
+            <section class="card">
+                <h2>Test Submitted</h2>
+                <p><strong>Score:</strong> {{ result.correct }}/{{ result.gradable }} ({{ result.score_percent }}%)</p>
+                <p><strong>Total Questions:</strong> {{ result.total }}</p>
+                <p><strong>Answered:</strong> {{ result.answered }}</p>
+                <p><strong>Skipped:</strong> {{ result.skipped }}</p>
+                <a class="attempt-link" href="{{ url_for('quizzes') }}">Back to Quizzes</a>
+            </section>
+            {% else %}
+            <section class="card attempt-card">
+                <div class="attempt-progress">
+                    <span>Question {{ question_number }} of {{ total_questions }}</span>
+                    <span>{{ answered_count }} answered</span>
+                </div>
+
+                <h2 class="attempt-question">{{ question.question }}</h2>
+
+                <form method="post" action="{{ url_for('attempt_quiz', quiz_id=quiz.id) }}" class="attempt-flow-form">
+                    <div class="attempt-options">
+                        {% for option in options %}
+                        <label class="attempt-option">
+                            <input type="radio" name="choice" value="{{ option.key }}" {% if selected_choice == option.key %}checked{% endif %}>
+                            <span><strong>{{ option.key }})</strong> {{ option.text }}</span>
+                        </label>
+                        {% endfor %}
+                    </div>
+
+                    <div class="attempt-actions">
+                        <button type="submit" name="action" value="skip" class="attempt-secondary">Skip</button>
+                        {% if not is_last_question %}
+                        <button type="submit" name="action" value="next">Next Question</button>
+                        {% endif %}
+                        <button type="submit" name="action" value="submit">Submit Test</button>
+                    </div>
+                </form>
+            </section>
+            {% endif %}
+        </section>
+    </main>
+</div>
+{% endblock %}

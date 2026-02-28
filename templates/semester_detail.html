@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}{{ semester.name }} | AMD{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/semester.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="semester-page-bg">
+    <main class="semester-detail-wrap">
+        <article class="semester-detail card">
+            <div class="detail-head">
+                <h1>{{ semester.name }}</h1>
+                <a href="{{ url_for('semester') }}">Back to Semesters</a>
+            </div>
+
+            <p class="detail-status">
+                Status:
+                <span class="status {{ 'in-progress' if semester.status == 'In Progress' else 'done' }}">{{ semester.status }}</span>
+            </p>
+
+            <ul class="detail-list">
+                <li>No. of subjects: <strong>{{ semester.subjects_count }}</strong></li>
+                <li>Time period: <strong>{{ semester.time_period }}</strong></li>
+                <li>Grade: <strong>{{ semester.grade }}</strong></li>
+                <li>Overall: <strong>{{ semester.overall }}</strong></li>
+            </ul>
+
+            <section class="semester-subjects">
+                <h2>Subjects</h2>
+                <div class="subject-pills">
+                    {% for sub in semester.subjects %}
+                    <a href="#subject-{{ sub.id }}" class="subject-pill">
+                        {{ sub.name }}
+                    </a>
+                    {% endfor %}
+                </div>
+
+                <div class="subject-dropdowns">
+                    {% for sub in semester.subjects %}
+                    <details id="subject-{{ sub.id }}">
+                        <summary>{{ sub.name }}</summary>
+                        <div class="subject-subsections">
+                            <details open>
+                                <summary>Grade</summary>
+                                <p>{{ sub.grade }}</p>
+                            </details>
+                            <details>
+                                <summary>Chapter PDFs</summary>
+                                <div class="chapter-pdf-list">
+                                    {% for chapter_pdf in sub.chapter_pdfs %}
+                                    <a href="#" class="chapter-pdf-btn" title="{{ chapter_pdf.filename }}">{{ chapter_pdf.label }}</a>
+                                    {% endfor %}
+                                </div>
+                            </details>
+                            <details>
+                                <summary>Quiz Scores</summary>
+                                <ul class="score-list">
+                                    {% for score in sub.quiz_scores %}
+                                    <li>{{ score }}</li>
+                                    {% endfor %}
+                                </ul>
+                            </details>
+                        </div>
+                    </details>
+                    {% endfor %}
+                </div>
+            </section>
+        </article>
+    </main>
+</div>
+{% endblock %}
